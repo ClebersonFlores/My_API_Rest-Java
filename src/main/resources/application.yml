@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: product-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/product_api
+    username: admin
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+api:
+  security:
+    jwt:
+      # Generated with: openssl rand -base64 64
+      secret: ${JWT_SECRET:U29tZUV4dHJlbWVseVNlY3VyZVNlY3JldEtleVdpdGhFbm91Z2hCaXRzRm9ySFM1MTI=}
+      expiration-ms: 86400000 # 24 hours
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
